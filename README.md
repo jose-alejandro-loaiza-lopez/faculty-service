@@ -1,105 +1,80 @@
-# Microservicio - Facultad
+# Faculty Service
 
-Este microservicio gestiona la información de las facultades de una universidad.
+[**English**](README.md) | [Español](README.es.md)
 
-## 📦 Base Endpoint
+> Spring Boot microservice for managing university faculties.
 
-```
-http://localhost:8080/api/v1/facultad-service
-```
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 
----
+## Overview
 
-## 📄 Modelo de Datos
+A Spring Boot microservice for managing university faculties. It exposes a REST API with CRUD operations, pagination, validation and PostgreSQL persistence. The project was built as a backend learning exercise and is structured with controllers, services, repositories and entities.
 
-```json
-{
-  "id": Long,
-  "idDecano": Long,
-  "nombre": String (2-50 caracteres)
-}
-```
+## Features
 
----
+- Create, read, update and delete faculties.
+- Paginated listing of faculties.
+- Validation for the faculty name and dean identifier.
+- Spring Data JPA persistence with PostgreSQL.
+- Docker Compose support for local execution.
+- Sample data loaded from `import.sql`.
 
-## 📋 Endpoints
+## Tech Stack
 
-### 🔍 Obtener todas las facultades
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- PostgreSQL
+- Docker
 
-**GET** `/facultads`
+## API
 
-```bash
-curl -X GET http://localhost:8080/api/v1/facultad-service/facultads
-```
+Base URL: `/api/v1/facultad-service`
 
----
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/facultads` | List all faculties |
+| GET | `/facultad/page/{page}` | Paginated list |
+| GET | `/facultads/{id}` | Get a faculty by ID |
+| POST | `/facultads` | Create a faculty |
+| PUT | `/facultads` | Update a faculty |
+| DELETE | `/facultads` | Delete a faculty |
 
-### 📄 Obtener facultades paginadas
+## Getting Started
 
-**GET** `/facultad/page/{page}`
+### Requirements
 
-```bash
-curl -X GET http://localhost:8080/api/v1/facultad-service/facultad/page/0
-```
+- Java 21
+- Maven
+- PostgreSQL or Docker
 
----
-
-### 🔎 Buscar facultad por ID
-
-**GET** `/facultads/{id}`
-
-```bash
-curl -X GET http://localhost:8080/api/v1/facultad-service/facultads/3
-```
-
----
-
-### ➕ Crear nueva facultad
-
-**POST** `/facultads`
+### Run locally
 
 ```bash
-curl -X POST http://localhost:8080/api/v1/facultad-service/facultads -H "Content-Type: application/json" -d "{\"nombre\":\"Facultad de Psicología\",\"idDecano\":20}"
+./mvnw spring-boot:run
 ```
 
----
-
-### ✏️ Actualizar facultad
-
-**PUT** `/facultads`
+### Run with Docker Compose
 
 ```bash
-curl -X PUT http://localhost:8080/api/v1/facultad-service/facultads -H "Content-Type: application/json" -d "{\"id\":2,\"nombre\":\"Facultad de Ciencias Naturales\",\"idDecano\":22}"
+docker compose up --build
 ```
 
----
-
-### ❌ Eliminar facultad
-
-**DELETE** `/facultads`
+### Tests
 
 ```bash
-curl -X DELETE http://localhost:8080/api/v1/facultad-service/facultads -H "Content-Type: application/json" -d "{\"id\":5,\"nombre\":\"Facultad de Derecho\",\"idDecano\":18}"
+./mvnw test
 ```
 
----
+## Author
 
-## ⚠️ Validaciones
+**José Alejandro Loaiza López**
 
-- `idDecano`: no puede ser nulo.
-- `nombre`: requerido, entre 2 y 50 caracteres.
+- GitHub: [@jose-alejandro-loaiza-lopez](https://github.com/jose-alejandro-loaiza-lopez)
+- University: Universidad Central del Valle del Cauca (UCEVA)
 
----
+## License
 
-## 🧪 Datos de ejemplo (`import.sql`)
-
-```sql
--- Facultades de ejemplo
-INSERT INTO facultad (nombre, id_decano) VALUES ('Facultad de Ingeniería', 10);
-INSERT INTO facultad (nombre, id_decano) VALUES ('Facultad de Ciencias', 12);
-INSERT INTO facultad (nombre, id_decano) VALUES ('Facultad de Artes', 14);
-INSERT INTO facultad (nombre, id_decano) VALUES ('Facultad de Medicina', 15);
-INSERT INTO facultad (nombre, id_decano) VALUES ('Facultad de Derecho', 18);
-```
-
----
+This project is shared for academic and portfolio purposes. No license file is currently included.
